@@ -7,6 +7,8 @@ Everything runs on your own PC. It comes as a desktop app and as a command.
 
 ![UT Stems mixer](docs/screenshot.png)
 
+<p align="center"><img src="docs/theme1.png" width="49%" alt="Theme 1"> <img src="docs/theme2.png" width="49%" alt="Theme 2"></p>
+
 ## What it does
 
 - **Input**: an audio file (MP3, WAV, FLAC, M4A, anything ffmpeg reads) or a YouTube link.
