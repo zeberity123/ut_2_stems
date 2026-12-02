@@ -229,7 +229,7 @@ instead of shipping a browser.
 ## Support
 
 UT Stems is free. If it saves you time, you can [buy me a coffee on Ko-fi](https://ko-fi.com/daru39); the
-same link is at the bottom right of the app.
+same link is the Support button at the top right of the app.
 
 ## Licence
 
