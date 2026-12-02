@@ -1,6 +1,6 @@
 """ut_stems: split a song into vocals, bass, drums, guitars, piano and others."""
 
-__version__ = "0.6.3"
+__version__ = "0.6.4"
 
 STEMS = ["vocals", "bass", "drums", "guitars", "piano", "others"]
 MODEL_NAMES = ["bs_roformer_sw", "htdemucs_6s"]
