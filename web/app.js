@@ -743,6 +743,7 @@ async function start() {
   $('stems-none').addEventListener('click', () => { selected.clear(); savePreferences(); render(); });
   $('separate').addEventListener('click', separate);
   $('cancel').addEventListener('click', () => command('cancel'));
+  $('support').addEventListener('click', () => api.openSupportPage().catch(error => showError(cleanError(error))));
   $('clear-finished').addEventListener('click', () => command('clear-finished'));
   $('open-folder').addEventListener('click', () => {
     if (remote) api.openLocalFolder(savedKey(shownId)).catch(error => showError(cleanError(error)));

@@ -226,6 +226,11 @@ the engine with a session token and opens its page; the engine exits on its own 
 away. The window itself is about 10 MB: Tauri uses the WebView2 runtime that is part of Windows 10/11
 instead of shipping a browser.
 
+## Support
+
+UT Stems is free. If it saves you time, you can [buy me a coffee on Ko-fi](https://ko-fi.com/daru39); the
+same link is at the bottom right of the app.
+
 ## Licence
 
 MIT; see `LICENSE`. The bundled parts keep their own licences, listed below.

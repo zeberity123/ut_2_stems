@@ -28,6 +28,7 @@ use tauri_plugin_opener::OpenerExt;
 use tauri_plugin_updater::UpdaterExt;
 
 const RELEASES_URL: &str = "https://github.com/zeberity123/ut_2_stems/releases/latest";
+const SUPPORT_URL: &str = "https://ko-fi.com/daru39";
 
 const AUDIO_EXTENSIONS: [&str; 8] = ["mp3", "wav", "flac", "m4a", "aac", "ogg", "opus", "wma"];
 #[cfg(windows)]
@@ -105,6 +106,12 @@ async fn install_update(app: AppHandle) -> Result<(), String> {
 #[tauri::command]
 fn open_release_page(app: AppHandle) -> Result<(), String> {
     app.opener().open_url(RELEASES_URL, None::<&str>).map_err(|e| e.to_string())
+}
+
+/// The developer's Ko-fi page, in the default browser.
+#[tauri::command]
+fn open_support_page(app: AppHandle) -> Result<(), String> {
+    app.opener().open_url(SUPPORT_URL, None::<&str>).map_err(|e| e.to_string())
 }
 
 /// A little after the window is up, look for a newer version and tell the page.
@@ -445,6 +452,7 @@ const BRIDGE: &str = r#"
     checkUpdate: () => invoke('check_update'),
     installUpdate: () => invoke('install_update'),
     openReleasePage: () => invoke('open_release_page'),
+    openSupportPage: () => invoke('open_support_page'),
     onUpdate: listener => { T.event.listen('update-available', event => listener(event.payload)); },
   };
   T.webview.getCurrentWebview().onDragDropEvent(event => { for (const listener of dropListeners) listener(event.payload); });
@@ -506,7 +514,7 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             get_preferences, set_preferences, choose_files, choose_folder,
             engine_status, choose_engine_file, cancel_engine_install, install_engine,
-            check_update, pending_update, install_update, open_release_page, engine_info, engine_fetch
+            check_update, pending_update, install_update, open_release_page, open_support_page, engine_info, engine_fetch
         ])
         .setup(|app| {
             let handle = app.handle().clone();

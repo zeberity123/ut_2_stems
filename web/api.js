@@ -53,6 +53,12 @@ export class StemsAPI {
   onUpdate(listener) { this.desktop?.onUpdate?.(listener); }
   installUpdate() { return this.desktop.installUpdate(); }
   openReleasePage() { return this.desktop.openReleasePage(); }
+  // The developer's Ko-fi page: the shell opens it in the browser; a browser tab opens it itself.
+  openSupportPage() {
+    if (this.desktop?.openSupportPage) return this.desktop.openSupportPage();
+    window.open('https://ko-fi.com/daru39', '_blank', 'noopener');
+    return Promise.resolve();
+  }
   // UT Stems Client only
   serverInfo() { return this.desktop.serverInfo(); }
   forgetServer() { return this.desktop.forgetServer(); }
